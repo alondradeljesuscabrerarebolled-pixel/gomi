@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cero Mascotas</title>
+  <link rel="stylesheet" href="Decorado.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <h1>Cero <span>MASCOTAS</span></h1>
+    <p class="tagline">¡Luces, cámara, caos!</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2>Sinopsis</h2>
+    <p>
+      En un departamento dividido entre el deslumbrante estudio de skincare de Valeria 
+      y el santuario minimalista de Mateo, la armonía se rompe con la llegada de Gomi...
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Storyboard</h2>
+    <div class="grid storyboard">
+      <img src="img/parte1.png" alt="Storyboard parte 1">
+      <img src="img/parte2.png" alt="Storyboard parte 2">
+      <img src="img/parte3.png" alt="Storyboard parte 3">
+      <img src="img/parte4.png" alt="Storyboard parte 4">
+    </div>
+    <p class="caption">Secuencia visual de la historia</p>
+  </section>
+
+  <section class="card video">
+    <h2>Video</h2>
+    <div class="video-placeholder">
+      Aquí va el video de YouTube
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Información de personajes</h2>
+    <ul>
+      <li><strong>Valeria:</strong> Creativa, perfeccionista.</li>
+      <li><strong>Mateo:</strong> Ordenado, metódico.</li>
+      <li><strong>Gomi:</strong> Criatura caótica y expresiva.</li>
+      <li><strong>Sr. Roa:</strong> Estricto y observador.</li>
+    </ul>
+  </section>
+
+</main>
+
+<section class="characters"> 
+  <h2>Fichas de personajes</h2>
+
+  <div class="carousel">
+    <button class="nav prev" onclick="moveCarousel(-1)">‹</button>
+
+    <div class="carousel-container" id="carousel">
+      <div class="character-card active" onclick="openModal(this)">
+        <img src="img/Mateo.png" alt="Mateo">
+        <p>Mateo</p>
+      </div>
+      <div class="character-card" onclick="openModal(this)">
+        <img src="img/Gomi.png" alt="Gomi">
+        <p>Gomi</p>
+      </div>
+      <div class="character-card" onclick="openModal(this)">
+        <img src="img/Vale.png" alt="Valeria">
+        <p>Valeria</p>
+      </div>
+      <div class="character-card" onclick="openModal(this)">
+        <img src="img/señor ROA.png" alt="Sr. Roa">
+        <p>Sr. Roa</p>
+      </div>
+    </div>
+
+    <button class="nav next" onclick="moveCarousel(1)">›</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Créditos: Joaly Dalidai Hernández Baeza, Alondra del Jesús Cabrera Rebolledo, César Octavio Guerra Guerrero</p>
+  <img src="img/idm.png" alt="IDM">
+  <img src="img/unacar.png" alt="Unacar">
+</footer>
+
+<section class="modal" id="imageModal">
+  <div class="modal-content">
+    <span class="close" id="closeModal">&times;</span>
+    <img id="modalImage" src="" alt="">
+    <h3 id="modalTitle"></h3>
+  </div>
+</section>
+
+<script>
+  const modal = document.getElementById('imageModal');
+  const modalImage = document.getElementById('modalImage');
+  const modalTitle = document.getElementById('modalTitle');
+  const closeModal = document.getElementById('closeModal');
+
+  document.querySelectorAll('.storyboard img').forEach(img => {
+    img.addEventListener('click', () => {
+      modal.style.display = 'flex';
+      modalImage.src = img.src;
+      modalImage.alt = img.alt;
+      modalTitle.textContent = img.alt;
+    });
+  });
+
+  closeModal.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  modal.addEventListener('click', event => {
+    if (event.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      modal.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
